@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile with credentials and personalization",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique user ID" },
+        "firstName": { "type": "string", "description": "First name of user" },
+        "lastName": { "type": "string", "description": "Last name of user" },
+        "email": { "type": "string", "description": "Email address" },
+        "password": { "type": "string", "description": "Encrypted or stored password for local/cloud login" },
+        "createdAt": { "type": "string", "description": "Account creation timestamp" }
+      },
+      "required": ["id", "firstName", "email", "createdAt"]
+    },
+    "SaraUserSettings": {
+      "title": "SaraUserSettings",
+      "description": "User voice, UI and study preferences",
+      "type": "object",
+      "properties": {
+        "voiceId": { "type": "string", "description": "Selected voice personality" },
+        "theme": { "type": "string", "enum": ["system", "light", "dark"] },
+        "soundEffects": { "type": "boolean" },
+        "autoSpeech": { "type": "boolean" },
+        "teacherSubject": { "type": "string" },
+        "customApiKey": { "type": "string" },
+        "preferredBoardType": { "type": "string", "enum": ["whiteboard", "blackboard"] }
+      },
+      "required": ["voiceId"]
+    },
+    "SaraMemoryItem": {
+      "title": "SaraMemoryItem",
+      "description": "Facts and topics Sara has learned about the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "key", "value", "updatedAt"]
+    },
+    "SaraReminderItem": {
+      "title": "SaraReminderItem",
+      "description": "Voice reminders set for user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "message": { "type": "string" },
+        "time": { "type": "string" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["id", "message", "time", "completed"]
+    },
+    "SaraChatMessage": {
+      "title": "SaraChatMessage",
+      "description": "Conversation message log between user and Sara",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sender": { "type": "string", "enum": ["user", "sara", "system"] },
+        "text": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "sender", "text", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/settings/config": {
+      "schema": { "$ref": "#/entities/SaraUserSettings" },
+      "description": "User app settings and configurations"
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/SaraMemoryItem" },
+      "description": "User specific memories"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/SaraReminderItem" },
+      "description": "User reminders"
+    },
+    "/users/{userId}/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/SaraChatMessage" },
+      "description": "User chat messages"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Sara - Your Caring Friend",
+  "description": "Meet Sara, a caring and intelligent AI companion designed for natural, warm voice conversations and friendly assistance.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

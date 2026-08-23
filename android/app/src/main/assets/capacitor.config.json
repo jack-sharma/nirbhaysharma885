@@ -1,0 +1,16 @@
+{
+	"appId": "com.sara.bestfriend.app",
+	"appName": "Sara - Your Caring Friend",
+	"webDir": "dist",
+	"bundledWebRuntime": false,
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"SplashScreen": {
+			"launchShowDuration": 2000,
+			"backgroundColor": "#FFF5F8",
+			"showSpinner": false
+		}
+	}
+}

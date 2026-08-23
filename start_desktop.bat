@@ -1,0 +1,3 @@
+@echo off
+echo Starting Sara Desktop Application...
+call npx electron ./electron/main.cjs

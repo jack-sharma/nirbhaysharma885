@@ -1,0 +1,36 @@
+{
+  "name": "sara---your-best-friend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit",
+    "cap:init": "cap init",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync",
+    "build:android": "vite build && cap sync android",
+    "open:android": "cap open android",
+    "build:apk": "vite build && cap sync android",
+    "build:release:apk": "vite build && cap sync android",
+    "electron:start": "electron ./electron/main.cjs",
+    "build:desktop": "vite build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.0",
+    "@capacitor/cli": "^8.5.0",
+    "@capacitor/core": "^8.5.0",
+    "@google/genai": "^1.39.0",
+    "firebase": "^12.17.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

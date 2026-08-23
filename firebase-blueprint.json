@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role, plan tier, and account settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "firstName": { "type": "string", "maxLength": 64 },
+        "lastName": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "suspended", "disabled", "pending_verification"] },
+        "planTier": { "type": "string", "enum": ["free", "pro", "vip_max"] },
+        "planExpiresAt": { "type": "string" },
+        "aiRequestsToday": { "type": "number" },
+        "voiceMinutesUsed": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "email", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Verified administrative role record in adminRoles collection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "MODERATOR", "SUPPORT"] },
+        "assignedBy": { "type": "string", "maxLength": 128 },
+        "assignedAt": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable audit record of sensitive admin actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "adminUid": { "type": "string", "maxLength": 128 },
+        "adminEmail": { "type": "string", "maxLength": 128 },
+        "adminRole": { "type": "string", "enum": ["SUPER_ADMIN", "ADMIN", "MODERATOR", "SUPPORT"] },
+        "action": { "type": "string", "maxLength": 256 },
+        "targetResource": { "type": "string", "maxLength": 256 },
+        "timestamp": { "type": "string" },
+        "result": { "type": "string", "enum": ["SUCCESS", "FAILURE", "WARNING", "BLOCKED"] }
+      },
+      "required": ["id", "adminUid", "action", "timestamp", "result"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Global application configuration and operational thresholds.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "appName": { "type": "string", "maxLength": 128 },
+        "isRegistrationEnabled": { "type": "boolean" },
+        "isGlobalMaintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "AiSetting": {
+      "title": "AiSetting",
+      "description": "AI model configurations, prompt guidelines, and tier limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "defaultModel": { "type": "string", "maxLength": 128 },
+        "systemPrompt": { "type": "string", "maxLength": 4096 },
+        "isAiEnabled": { "type": "boolean" },
+        "freeTierDailyLimit": { "type": "number" },
+        "proTierDailyLimit": { "type": "number" },
+        "vipTierDailyLimit": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "VoiceSetting": {
+      "title": "VoiceSetting",
+      "description": "Voice synthesizer configurations, voice model presets, and limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "defaultVoiceId": { "type": "string", "maxLength": 64 },
+        "speechRate": { "type": "number" },
+        "isVoiceEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id"]
+    },
+    "ThemeSetting": {
+      "title": "ThemeSetting",
+      "description": "App theme definitions and visual tokens.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["free", "premium", "3d_multicolor", "3d_premium"] },
+        "isLocked": { "type": "boolean" },
+        "previewColor": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["id", "name"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "VIP and Premium tier billing plans.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["free", "pro", "vip_max"] },
+        "name": { "type": "string", "maxLength": 64 },
+        "priceMonthlyInr": { "type": "number" },
+        "isAvailable": { "type": "boolean" }
+      },
+      "required": ["id", "name", "priceMonthlyInr"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Payment records and subscription invoices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "planId": { "type": "string", "maxLength": 64 },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["SUCCESS", "PENDING", "FAILED", "REFUNDED"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "amount", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Broadcast notifications and maintenance alerts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "maxLength": 1024 },
+        "status": { "type": "string", "enum": ["DRAFT", "SCHEDULED", "PUBLISHED", "EXPIRED"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "message", "status"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Home banner and announcement cards.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 128 },
+        "content": { "type": "string", "maxLength": 2048 },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "isActive"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile with private settings and memory subcollections."
+    },
+    "/adminUsers/{adminId}": {
+      "schema": "AdminRole",
+      "description": "Verified admin user account records."
+    },
+    "/adminRoles/{adminId}": {
+      "schema": "AdminRole",
+      "description": "Admin role and permission assignments."
+    },
+    "/adminLogs/{logId}": {
+      "schema": "AdminLog",
+      "description": "Immutable security and operational audit records."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": "SystemSetting",
+      "description": "Global application controls."
+    },
+    "/aiSettings/{settingId}": {
+      "schema": "AiSetting",
+      "description": "AI configurations and prompt limits."
+    },
+    "/voiceSettings/{settingId}": {
+      "schema": "VoiceSetting",
+      "description": "Voice synthesizer configurations."
+    },
+    "/themeSettings/{themeId}": {
+      "schema": "ThemeSetting",
+      "description": "Dynamic app themes."
+    },
+    "/subscriptionPlans/{planId}": {
+      "schema": "SubscriptionPlan",
+      "description": "VIP plan configurations."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Payment ledger."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Broadcast notifications."
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "App banners and alerts."
+    }
+  }
+}
